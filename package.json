@@ -1,0 +1,30 @@
+{
+    "name": "ecommerce-dashboard",
+    "version": "1.0.0",
+    "description": "E-commerce Analytics Dashboard with Backend API and React Frontend",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js",
+        "seed": "node database/seed.js",
+        "client": "cd client && npm run dev",
+        "build": "cd client && npm run build"
+    },
+    "keywords": [
+        "ecommerce",
+        "dashboard",
+        "analytics",
+        "api",
+        "react"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "express": "^4.18.2",
+        "sqlite3": "^5.1.6",
+        "cors": "^2.8.5"
+    },
+    "devDependencies": {
+        "nodemon": "^3.0.1"
+    }
+}
