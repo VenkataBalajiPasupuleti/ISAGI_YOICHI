@@ -10,7 +10,6 @@ class Database {
         this.db = null;
     }
 
-    // Initialize database connection
     connect() {
         return new Promise((resolve, reject) => {
             this.db = new sqlite3.Database(DB_PATH, (err) => {
@@ -25,7 +24,6 @@ class Database {
         });
     }
 
-    // Initialize schema
     async initSchema() {
         const schema = fs.readFileSync(SCHEMA_PATH, 'utf8');
         return new Promise((resolve, reject) => {
@@ -41,7 +39,6 @@ class Database {
         });
     }
 
-    // Run a query (INSERT, UPDATE, DELETE)
     run(sql, params = []) {
         return new Promise((resolve, reject) => {
             this.db.run(sql, params, function(err) {
@@ -54,7 +51,6 @@ class Database {
         });
     }
 
-    // Get a single row
     get(sql, params = []) {
         return new Promise((resolve, reject) => {
             this.db.get(sql, params, (err, row) => {
@@ -67,7 +63,6 @@ class Database {
         });
     }
 
-    // Get all rows
     all(sql, params = []) {
         return new Promise((resolve, reject) => {
             this.db.all(sql, params, (err, rows) => {
@@ -80,7 +75,6 @@ class Database {
         });
     }
 
-    // Close database connection
     close() {
         return new Promise((resolve, reject) => {
             this.db.close((err) => {

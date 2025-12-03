@@ -2,7 +2,6 @@ const express = require('express');
 const router = express.Router();
 const database = require('../database/db');
 
-// Helper function to build WHERE clause from filters
 function buildWhereClause(filters) {
     const conditions = [];
     const params = [];
@@ -36,13 +35,11 @@ function buildWhereClause(filters) {
     return { whereClause, params };
 }
 
-// GET /api/analytics/kpis - Get key performance indicators
 router.get('/kpis', async (req, res) => {
     try {
         const filters = req.query;
         const { whereClause, params } = buildWhereClause(filters);
 
-        // Total Revenue
         const revenueQuery = `
             SELECT 
                 COALESCE(SUM(total), 0) as current_revenue,
@@ -61,7 +58,6 @@ router.get('/kpis', async (req, res) => {
             ? ((revenue.current_revenue - revenue.previous_revenue) / revenue.previous_revenue * 100).toFixed(1)
             : 0;
 
-        // Total Orders
         const ordersQuery = `
             SELECT 
                 COUNT(*) as current_orders,
@@ -79,7 +75,6 @@ router.get('/kpis', async (req, res) => {
             ? ((orders.current_orders - orders.previous_orders) / orders.previous_orders * 100).toFixed(1)
             : 0;
 
-        // Active Users (customers who made orders)
         const usersQuery = `
             SELECT 
                 COUNT(DISTINCT o.customer_id) as current_users,
@@ -97,7 +92,6 @@ router.get('/kpis', async (req, res) => {
             ? ((users.current_users - users.previous_users) / users.previous_users * 100).toFixed(1)
             : 0;
 
-        // Page Views (simulated based on orders * 15)
         const pageViews = orders.current_orders * 15;
         const previousPageViews = orders.previous_orders * 15;
         const pageViewsChange = previousPageViews > 0
@@ -132,7 +126,6 @@ router.get('/kpis', async (req, res) => {
     }
 });
 
-// GET /api/analytics/revenue-overview - Get monthly revenue and expenses
 router.get('/revenue-overview', async (req, res) => {
     try {
         const filters = req.query;
@@ -153,7 +146,6 @@ router.get('/revenue-overview', async (req, res) => {
 
         const data = await database.all(query, params);
 
-        // Format data for frontend
         const formatted = data.map(row => ({
             month: new Date(row.month + '-01').toLocaleDateString('en-US', { month: 'short' }),
             revenue: parseFloat(row.revenue),
@@ -167,7 +159,6 @@ router.get('/revenue-overview', async (req, res) => {
     }
 });
 
-// GET /api/analytics/sales-by-category - Get category-wise sales distribution
 router.get('/sales-by-category', async (req, res) => {
     try {
         const filters = req.query;
@@ -188,7 +179,6 @@ router.get('/sales-by-category', async (req, res) => {
 
         const data = await database.all(query, params.length > 0 ? params : []);
 
-        // Calculate total for percentages
         const total = data.reduce((sum, row) => sum + parseFloat(row.total_sales), 0);
 
         const formatted = data.map(row => ({
@@ -205,7 +195,6 @@ router.get('/sales-by-category', async (req, res) => {
     }
 });
 
-// GET /api/analytics/top-products - Get best performing products
 router.get('/top-products', async (req, res) => {
     try {
         const filters = req.query;
@@ -246,7 +235,6 @@ router.get('/top-products', async (req, res) => {
     }
 });
 
-// GET /api/analytics/recent-orders - Get recent orders
 router.get('/recent-orders', async (req, res) => {
     try {
         const filters = req.query;
@@ -290,7 +278,6 @@ router.get('/recent-orders', async (req, res) => {
     }
 });
 
-// GET /api/analytics/activity-feed - Get recent activity logs
 router.get('/activity-feed', async (req, res) => {
     try {
         const limit = req.query.limit || 10;
@@ -343,4 +330,90 @@ router.get('/activity-feed', async (req, res) => {
     }
 });
 
+router.get('/revenue-timeline', async (req, res) => {
+    try {
+        const filters = req.query;
+        const { whereClause, params } = buildWhereClause(filters);
+
+        const query = `
+            SELECT 
+                strftime('%Y-%m-%d', o.order_date) as date,
+                COALESCE(SUM(CASE WHEN o.status = 'completed' THEN o.total ELSE 0 END), 0) as revenue
+            FROM orders o
+            LEFT JOIN order_items oi ON o.id = oi.order_id
+            LEFT JOIN products p ON oi.product_id = p.id
+            ${whereClause}
+            GROUP BY date
+            ORDER BY date
+        `;
+
+        const data = await database.all(query, params);
+
+        const formatted = data.map(row => ({
+            date: new Date(row.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+            revenue: parseFloat(row.revenue)
+        }));
+
+        res.json(formatted);
+    } catch (error) {
+        console.error('Error fetching revenue timeline:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
+router.get('/products', async (req, res) => {
+    try {
+        const query = `
+            SELECT id, name
+            FROM products
+            ORDER BY name
+        `;
+
+        const data = await database.all(query, []);
+
+        res.json(data);
+    } catch (error) {
+        console.error('Error fetching products:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
+router.get('/customers', async (req, res) => {
+    try {
+        const query = `
+            SELECT DISTINCT u.id, u.name
+            FROM users u
+            JOIN orders o ON u.id = o.customer_id
+            ORDER BY u.name
+        `;
+
+        const data = await database.all(query, []);
+
+        res.json(data);
+    } catch (error) {
+        console.error('Error fetching customers:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
+router.get('/categories', async (req, res) => {
+    try {
+        const query = `
+            SELECT DISTINCT category
+            FROM products
+            ORDER BY category
+        `;
+
+        const data = await database.all(query, []);
+
+        const categories = data.map(row => row.category);
+
+        res.json(categories);
+    } catch (error) {
+        console.error('Error fetching categories:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
 module.exports = router;
+

@@ -163,3 +163,37 @@
         @apply transition-all duration-200 ease-in-out;
     }
 }
+
+/* Global select / option styling to ensure light dropdowns and readable text */
+select, select[class*="select"] {
+    background-color: #f3f4f6; /* light gray */
+    color: #111827; /* dark text */
+    border: 1px solid #e5e7eb; /* subtle border */
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+select:hover {
+    background-color: #eef2f6; /* slightly darker on hover */
+}
+
+select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+}
+
+/* Ensure option backgrounds and text are readable when dropdown is expanded */
+select option {
+    background: #ffffff;
+    color: #111827;
+}
+
+/* Provide a utility class for components that want the same style explicitly */
+.select-light {
+    background-color: #f3f4f6;
+    color: #111827;
+    border: 1px solid #e5e7eb;
+}

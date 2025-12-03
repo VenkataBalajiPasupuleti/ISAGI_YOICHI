@@ -1,13 +1,18 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts'
+import RevenueTimeline from './RevenueTimeline'
 
 const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444']
 
-const Charts = ({ revenueData, categoryData }) => {
+const Charts = ({ revenueData, categoryData, timelineData }) => {
     if (!revenueData || !categoryData) return null
 
     return (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-            <div className="glass rounded-xl p-6 hover:bg-white/10 transition-smooth">
+        <>
+            {/* Revenue Timeline Line Chart */}
+            {timelineData && <RevenueTimeline data={timelineData} />}
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div className="glass rounded-xl p-6 hover:bg-white/10 transition-smooth">
                 <div className="mb-6">
                     <h2 className="text-xl font-bold text-white mb-1">Revenue Overview</h2>
                     <p className="text-sm text-gray-400">Monthly revenue and expenses</p>
@@ -68,7 +73,8 @@ const Charts = ({ revenueData, categoryData }) => {
                     </ResponsiveContainer>
                 </div>
             </div>
-        </div>
+            </div>
+            </>
     )
 }
 

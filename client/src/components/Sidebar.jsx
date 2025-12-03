@@ -1,15 +1,17 @@
 import { FiHome, FiBox, FiUsers, FiShoppingBag, FiRotateCcw, FiBarChart2, FiFileText, FiSettings } from 'react-icons/fi'
 
-const Sidebar = ({ activePage, setActivePage }) => {
+import { NavLink } from 'react-router-dom'
+
+const Sidebar = () => {
     const navItems = [
-        { id: 'dashboard', name: 'Dashboard', icon: FiHome },
-        { id: 'products', name: 'Products', icon: FiBox },
-        { id: 'customers', name: 'Customers', icon: FiUsers },
-        { id: 'orders', name: 'Orders', icon: FiShoppingBag },
-        { id: 'returned-items', name: 'Returned Items', icon: FiRotateCcw },
-        { id: 'analytics', name: 'Analytics', icon: FiBarChart2 },
-        { id: 'reports', name: 'Reports', icon: FiFileText },
-        { id: 'settings', name: 'Settings', icon: FiSettings },
+        { to: '/dashboard', name: 'Dashboard', icon: FiHome },
+        { to: '/dashboard/products', name: 'Products', icon: FiBox },
+        { to: '/dashboard/customers', name: 'Customers', icon: FiUsers },
+        { to: '/dashboard/orders', name: 'Orders', icon: FiShoppingBag },
+        { to: '/dashboard/returned-items', name: 'Returned Items', icon: FiRotateCcw },
+        { to: '/dashboard/analytics', name: 'Analytics', icon: FiBarChart2 },
+        { to: '/dashboard/reports', name: 'Reports', icon: FiFileText },
+        { to: '/dashboard/settings', name: 'Settings', icon: FiSettings },
     ]
 
     return (
@@ -28,20 +30,12 @@ const Sidebar = ({ activePage, setActivePage }) => {
                 <ul className="space-y-2">
                     {navItems.map((item) => {
                         const Icon = item.icon
-                        const isActive = activePage === item.id
                         return (
-                            <li key={item.id}>
-                                <button
-                                    onClick={() => setActivePage(item.id)}
-                                    className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200 ${
-                                        isActive
-                                            ? 'bg-indigo-100 text-indigo-600 shadow-sm'
-                                            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                                    }`}
-                                >
+                            <li key={item.to}>
+                                <NavLink to={item.to} className={({ isActive }) => `w-full flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200 ${isActive ? 'bg-indigo-100 text-indigo-600 shadow-sm' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'}`}>
                                     <Icon className="text-xl flex-shrink-0" />
                                     <span className="flex-1 font-medium text-left">{item.name}</span>
-                                </button>
+                                </NavLink>
                             </li>
                         )
                     })}

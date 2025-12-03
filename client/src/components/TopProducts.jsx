@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 const TopProducts = ({ products }) => {
     if (!products || products.length === 0) {
         return (
@@ -12,9 +14,9 @@ const TopProducts = ({ products }) => {
         <div className="glass rounded-xl p-6 hover:bg-white/10 transition-smooth">
             <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold text-white">Top Products</h2>
-                <a href="#" className="text-sm text-blue-400 hover:text-blue-300 transition-smooth">
+                <Link to="/dashboard/products" className="text-sm text-blue-400 hover:text-blue-300 transition-smooth">
                     View all
-                </a>
+                </Link>
             </div>
             <div className="overflow-x-auto">
                 <table className="w-full">

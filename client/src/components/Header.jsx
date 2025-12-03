@@ -3,7 +3,6 @@ const Header = ({ onRefresh }) => {
         <header className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 pb-6 border-b border-slate-200/50">
             <div className="flex-1 mb-4 sm:mb-0">
                 <h1 className="text-2xl sm:text-3xl font-semibold text-slate-900 mb-1">Dashboard</h1>
-                <p className="text-sm text-slate-600">Welcome back, Alex! Here's what's happening today.</p>
             </div>
             <div className="flex items-center gap-2 sm:gap-3 w-full sm:w-auto">
                 {/* Search Bar */}
