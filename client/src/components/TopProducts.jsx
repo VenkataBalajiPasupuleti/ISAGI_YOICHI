@@ -14,7 +14,7 @@ const TopProducts = ({ products }) => {
         <div className="glass rounded-xl p-6 hover:bg-white/10 transition-smooth">
             <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold text-white">Top Products</h2>
-                <Link to="/dashboard/products" className="text-sm text-blue-400 hover:text-blue-300 transition-smooth">
+                <Link to="/products" className="text-sm text-blue-400 hover:text-blue-300 transition-smooth">
                     View all
                 </Link>
             </div>

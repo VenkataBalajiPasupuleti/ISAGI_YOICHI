@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import axios from 'axios'
-import SearchBar from '../components/SearchBar'
-import DataTable from '../components/DataTable'
+import SearchBar from './SearchBar'
+import DataTable from './DataTable'
 
 const ReturnedItemsPage = () => {
     const [data, setData] = useState([])

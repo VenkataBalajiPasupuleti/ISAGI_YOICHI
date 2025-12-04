@@ -24,7 +24,6 @@ A full-stack e-commerce analytics dashboard built with **Node.js**, **Express.js
 - **Revenue Overview**: Bar chart showing monthly revenue vs expenses
 - **Sales by Category**: Donut chart for product distribution
 - **Recent Orders**: Table with order details and status badges
-- **Activity Feed**: Real-time system activity notifications
 - **Top Products**: Best performing products by revenue
 
 ##  Database Schema

@@ -5,13 +5,13 @@ import { NavLink } from 'react-router-dom'
 const Sidebar = () => {
     const navItems = [
         { to: '/dashboard', name: 'Dashboard', icon: FiHome },
-        { to: '/dashboard/products', name: 'Products', icon: FiBox },
-        { to: '/dashboard/customers', name: 'Customers', icon: FiUsers },
-        { to: '/dashboard/orders', name: 'Orders', icon: FiShoppingBag },
-        { to: '/dashboard/returned-items', name: 'Returned Items', icon: FiRotateCcw },
-        { to: '/dashboard/analytics', name: 'Analytics', icon: FiBarChart2 },
-        { to: '/dashboard/reports', name: 'Reports', icon: FiFileText },
-        { to: '/dashboard/settings', name: 'Settings', icon: FiSettings },
+        { to: '/products', name: 'Products', icon: FiBox },
+        { to: '/customers', name: 'Customers', icon: FiUsers },
+        { to: '/orders', name: 'Orders', icon: FiShoppingBag },
+        { to: '/returned-items', name: 'Returned Items', icon: FiRotateCcw },
+        { to: '/analytics', name: 'Analytics', icon: FiBarChart2 },
+        { to: '/reports', name: 'Reports', icon: FiFileText },
+        { to: '/settings', name: 'Settings', icon: FiSettings },
     ]
 
     return (

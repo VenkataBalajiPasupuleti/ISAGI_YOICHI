@@ -10,6 +10,9 @@ import TopProducts from './components/TopProducts'
 import Customers from './pages/Customers'
 import Products from './pages/Products'
 import Orders from './pages/Orders'
+import Analytics from './pages/Analytics'
+import Reports from './pages/Reports'
+import Settings from './pages/Settings'
 import ReturnedItemsPage from './components/ReturnedItemsPage'
 import { fetchDashboardData } from './services/api'
 
@@ -111,13 +114,14 @@ function App() {
                         }
                     />
 
-                    
-                    <Route path="/dashboard/customers" element={<Customers />} />
-                    <Route path="/dashboard/products" element={<Products />} />
-                    <Route path="/dashboard/orders" element={<Orders />} />
-                    <Route path="/dashboard/returned-items" element={<ReturnedItemsPage />} />
+                    <Route path="/customers" element={<Customers />} />
+                    <Route path="/products" element={<Products />} />
+                    <Route path="/orders" element={<Orders />} />
+                    <Route path="/returned-items" element={<ReturnedItemsPage />} />
+                    <Route path="/analytics" element={<Analytics />} />
+                    <Route path="/reports" element={<Reports />} />
+                    <Route path="/settings" element={<Settings />} />
 
-                    
                     <Route path="/" element={<Navigate to="/dashboard" replace />} />
                 </Routes>
             </main>

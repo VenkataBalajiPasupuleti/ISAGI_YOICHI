@@ -24,7 +24,7 @@ const RecentOrders = ({ orders }) => {
         <div className="glass rounded-xl p-6 hover:bg-white/10 transition-smooth">
             <div className="flex items-center justify-between mb-6">
                 <h2 className="text-xl font-bold text-white">Recent Orders</h2>
-                <Link to="/dashboard/orders" className="text-sm text-blue-400 hover:text-blue-300 transition-smooth">
+                <Link to="/orders" className="text-sm text-blue-400 hover:text-blue-300 transition-smooth">
                     View all
                 </Link>
             </div>

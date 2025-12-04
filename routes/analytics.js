@@ -415,5 +415,61 @@ router.get('/categories', async (req, res) => {
     }
 });
 
+router.get('/sales', async (req, res) => {
+    try {
+        const range = req.query.range || '6months';
+        let monthsBack = 6;
+
+        if (range === '1year') {
+            monthsBack = 12;
+        }
+
+        // Generate date range
+        const today = new Date();
+        const months = [];
+        
+        for (let i = monthsBack - 1; i >= 0; i--) {
+            const date = new Date(today.getFullYear(), today.getMonth() - i, 1);
+            const yearMonth = date.toISOString().slice(0, 7); // "YYYY-MM"
+            months.push(yearMonth);
+        }
+
+        const monthsString = months.map(m => `'${m}'`).join(', ');
+
+        const query = `
+            SELECT 
+                strftime('%Y-%m', o.order_date) as yearMonth,
+                COALESCE(SUM(CASE WHEN o.status = 'completed' THEN o.total ELSE 0 END), 0) as sales
+            FROM orders o
+            WHERE strftime('%Y-%m', o.order_date) IN (${monthsString})
+            GROUP BY strftime('%Y-%m', o.order_date)
+            ORDER BY strftime('%Y-%m', o.order_date) ASC
+        `;
+
+        let data = await database.all(query, []);
+
+        // Fill in missing months with 0 sales
+        const dataMap = {};
+        data.forEach(row => {
+            dataMap[row.yearMonth] = parseFloat(row.sales);
+        });
+
+        const formatted = months.map(monthYear => {
+            const date = new Date(monthYear + '-01');
+            const monthName = date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+            
+            return {
+                month: monthName,
+                sales: dataMap[monthYear] || 0
+            };
+        });
+
+        res.json(formatted);
+    } catch (error) {
+        console.error('Error fetching sales data:', error);
+        res.status(500).json({ error: 'Internal server error' });
+    }
+});
+
 module.exports = router;
 
